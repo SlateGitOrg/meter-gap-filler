@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meter-gap-filler"
+version = "0.1.0"
+description = "Smart-meter validation, estimation and editing (VEE) that ties repaired interval data to the register reads"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "meter-gap-filler contributors" }]
+keywords = ["smart-meter", "vee", "etl", "duckdb", "time-series"]
+dependencies = [
+  "numpy>=2.0",
+  "duckdb>=1.1",
+  "typer>=0.12",
+  "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+meter-gap-filler = "meter_gap_filler.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meter_gap_filler"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
